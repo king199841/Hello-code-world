@@ -3,47 +3,67 @@
 <head>
   <meta charset="UTF-8">
   <title>king199841 的代码世界</title>
-
-  <!-- 这一段是 CSS（样式）：管颜色、字体、间距 -->
   <style>
     body {
       background: #17171c;
       color: #f2f2f5;
       font-family: sans-serif;
-      text-align: center;
-      padding-top: 90px;
-      transition: background .35s;   /* 换色时有个渐变过渡 */
+      margin: 0;
+      transition: background .35s;
     }
-    h1 { font-size: 42px; letter-spacing: 2px; }
-    p  { color: #9a9aa8; font-size: 18px; }
-    .tag { color: #7cd1ff; }
+    /* header 头部区：标题 + 一句介绍 */
+    header { text-align: center; padding: 60px 20px 30px; }
+    h1 { font-size: 40px; letter-spacing: 2px; margin: 0 0 12px; }
+    p  { color: #9a9aa8; font-size: 17px; margin: 6px 0; }
+
+    /* main 主体区：放图，宽度收窄居中最耐看 */
+    main {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+      text-align: center;
+    }
+    main img {
+      width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
+    }
+
+    /* footer 页脚区：放按钮 */
+    footer { text-align: center; padding: 0 20px 70px; }
     button {
-      margin-top: 32px;
       padding: 12px 28px;
       font-size: 16px;
       color: #17171c;
       background: #7cd1ff;
       border: none;
       border-radius: 999px;
-      cursor: pointer;              /* 鼠标移上去变成小手 */
+      cursor: pointer;
     }
   </style>
 </head>
 
 <body>
-  <h1>你好，我是 king199841</h1>
-  <p>平面设计 / 正在进入代码世界</p>
-  <p class="tag">这是我用 HTML 写的第一张网页</p>
+  <header>
+    <h1>你好，我是 king199841</h1>
+    <p>平面设计 / 正在进入代码世界</p>
+    <p>这是我用 HTML 搭出版式的第一张网页</p>
+  </header>
 
-  <!-- onclick（点击时触发）会把下面的 changeColor() 函数叫起来 -->
-  <button onclick="changeColor()">点我换个颜色</button>
+  <main>
+    <img src="work1.jpg" alt="我的第一张作品" width="620">
+    <p>上面这张是我自己做的图，现在它已经在网上了。</p>
+  </main>
 
-  <!-- 这一段是 JavaScript（脚本）：管“点一下之后发生什么” -->
+  <footer>
+    <button onclick="changeColor()">点我换个颜色</button>
+  </footer>
+
   <script>
-    const colors = ['#0d1117', '#2b1e3f', '#1c2b2d', '#3d2a1f'];  // 数组：一串颜色
-    let i = 0;                                                    // 计数器
+    const colors = ['#0d1117', '#2b1e3f', '#1c2b2d', '#3d2a1f'];
+    let i = 0;
     function changeColor() {
-      i = (i + 1) % colors.length;      // 取余数，让它在 0~3 之间循环
+      i = (i + 1) % colors.length;
       document.body.style.background = colors[i];
     }
   </script>
